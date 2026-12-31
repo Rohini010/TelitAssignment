@@ -1,0 +1,13 @@
+{
+  "environments": {
+    "DEV": {
+      "url": "https://dev.automationpractice.techwithjatin.com/login"
+    },
+    "QA": {
+      "url": "https://automationpractice.techwithjatin.com/login"
+    },
+    "UAT": {
+      "url": "https://uat.automationpractice.techwithjatin.com/login"
+    }
+  }
+}
