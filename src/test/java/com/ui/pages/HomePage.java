@@ -1,7 +1,14 @@
 package com.ui.pages;
 
 import com.constants.BrowserName;
+import com.constants.Env;
+
+import static com.constants.Env.*;
 import com.utility.BrowserUtility;
+import com.utility.JsonUtility;
+
+import static com.utility.PropertiesUtils.*;
+
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
@@ -66,7 +73,9 @@ public final class HomePage extends BrowserUtility {
     public HomePage(BrowserName browserName) {
 
         super(browserName);
-        goToWebsite("https://automationpractice.techwithjatin.com/login");
+       // goToWebsite(readProperty(QA, "url"));
+goToWebsite(JsonUtility.readJson(Env.QA));
+		maximizeWindow();
     }
 
     public LoginPage goToLoginPage() {
