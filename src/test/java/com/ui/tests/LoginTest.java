@@ -2,6 +2,8 @@ package com.ui.tests;
 
 import com.constants.BrowserName;
 import com.ui.pages.HomePage;
+import com.ui.pojo.User;
+
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.chrome.ChromeOptions;
@@ -17,13 +19,28 @@ public class LoginTest {
 		homePage =new HomePage(BrowserName.EDGE);
 	}
 
-	@Test(description = "Verify that user is able to login with valid credentials",groups = {"smoke","e2e"})
-	public void validLoginTest() {
+	@Test(description = "Verify that user is able to login with valid credentials",groups = {"smoke","e2e"} , dataProviderClass = com.ui.dataProvider.LoginDataProvider.class, dataProvider = "LoginJsonDataProvider")
+	public void validLoginTest(User user) {
 
-		assertEquals(homePage.goToLoginPage().doLoginWith("vetljb8369@minitts.net", "password").getLoggedInUserName(),"Rishafv sharmajbj","Username is not matching");
+		assertEquals(homePage.goToLoginPage().doLoginWith(user.getEmailAddress(), user.getPassword()).getLoggedInUserName(),"Rishafv sharmajbj","Username is not matching");
 
 	}
 
+	
+	@Test(description = "Verify that user is able to login with valid credentials using CSV ",groups = {"smoke","e2e","csv"} , dataProviderClass = com.ui.dataProvider.LoginDataProvider.class, dataProvider = "LoginCSVDataProvider")
+	public void validCSVLoginTest(User user) {
+
+		assertEquals(homePage.goToLoginPage().doLoginWith(user.getEmailAddress(), user.getPassword()).getLoggedInUserName(),"Rishafv sharmajbj","Username is not matching");
+
+	}
+	
+	
+	@Test(description = "Verify that user is able to login with valid credentials using CSV ",groups = {"smoke","e2e","xlsx"} , dataProviderClass = com.ui.dataProvider.LoginDataProvider.class, dataProvider = "loginExcelDataProvider")
+	public void validExcelLoginTest(User user) {
+
+		assertEquals(homePage.goToLoginPage().doLoginWith(user.getEmailAddress(), user.getPassword()).getLoggedInUserName(),"Rishafv sharmajbj","Username is not matching");
+
+	}
 
 	//public static void main(String[] args){
 	////            HomePage homePage=new HomePage(driver);
